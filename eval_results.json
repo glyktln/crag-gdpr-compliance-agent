@@ -1,0 +1,152 @@
+[
+  {
+    "id": 1,
+    "type": "in_domain",
+    "question": "Within how many hours must a controller notify the supervisory authority of a personal data breach under GDPR?",
+    "simple_rag_answer": "Where feasible, not later than 72 hours after having become aware of it.",
+    "simple_rag_score": 1,
+    "crag_answer": "Where feasible, not later than 72 hours after having become aware of it.",
+    "crag_score": 1,
+    "crag_used_web": false
+  },
+  {
+    "id": 2,
+    "type": "in_domain",
+    "question": "What is the 'right to erasure' (right to be forgotten) under Article 17 of GDPR?",
+    "simple_rag_answer": "Under Article 17, the 'right to erasure' (right to be forgotten) is the right of the data subject to obtain from the controller the erasure of personal data concerning them without undue delay, and the obligation of the controller to erase the personal data without undue delay where one of the following grounds applies:\n(a) the personal data are no longer necessary in relation to the purposes for which they were collected or otherwise processed;\n(b) the data subject withdraws consent on which the processing is based according to point (a) of Article 6(1), or point (a) of Article 9(2), and where there is no other legal ground for the processing;\n(c) the data subject objects to the processing pursuant to Article 21(1) and there are no overriding legitimate grounds for the processing, or the data subject objects to the processing pursuant to Article 21(2);\n(d) the personal data have been unlawfully processed;\n(e) the personal data have to be erased for compliance with a legal obligation in Union or Member State law to which the controller is subject;\n(f) the personal data have been collected in relation to the offer of information society services referred to in Article 8(1).",
+    "simple_rag_score": 1,
+    "crag_answer": "Based on the provided context, the \"right to erasure\" (right to be forgotten) under Article 17 is the right of the data subject to obtain from the controller the erasure of personal data concerning them without undue delay, and the obligation of the controller to erase that data without undue delay, where one of the following grounds applies:\n\n(a) The personal data are no longer necessary in relation to the purposes for which they were collected or otherwise processed;\n(b) The data subject withdraws consent on which the processing is based (according to Article 6(1)(a) or Article 9(2)(a)) and there is no other legal ground for the processing;\n(c) The data subject objects to the processing pursuant to Article 21(1) and there are no overriding legitimate grounds for the processing, or objects pursuant to Article 21(2);\n(d) The personal data have been unlawfully processed;\n(e) The personal data must be erased to comply with a legal obligation in Union or Member State law to which the controller is subject;\n(f) The personal data have been collected in relation to the offer of information society services referred to in Article 8(1).",
+    "crag_score": 1,
+    "crag_used_web": false
+  },
+  {
+    "id": 3,
+    "type": "in_domain",
+    "question": "What is the maximum administrative fine for the most serious GDPR infringements under Article 83?",
+    "simple_rag_answer": "Based on the provided context, the administrative fines for infringements under paragraph 5 (which includes basic principles for processing, data subjects' rights, and data transfers to third countries) and paragraph 6 are up to 20 000 000 EUR, or in the case of an undertaking, up to 4 % of the total worldwide annual turnover of the preceding financial year, whichever is higher.",
+    "simple_rag_score": 1,
+    "crag_answer": "Based on the provided context, the administrative fines are up to 20 000 000 EUR, or in the case of an undertaking, up to 4 % of the total worldwide annual turnover of the preceding financial year, whichever is higher.",
+    "crag_score": 1,
+    "crag_used_web": false
+  },
+  {
+    "id": 4,
+    "type": "in_domain",
+    "question": "Under GDPR Article 8, what is the default minimum age for a child to give lawful consent for information society services?",
+    "simple_rag_answer": "Based on the provided context, the default minimum age for a child to give lawful consent for information society services is 16 years old.",
+    "simple_rag_score": 1,
+    "crag_answer": "Based on the provided context, the default minimum age for a child to give lawful consent for information society services is at least 16 years old (though Member States may provide by law for a lower age, provided it is not below 13 years).",
+    "crag_score": 1,
+    "crag_used_web": false
+  },
+  {
+    "id": 5,
+    "type": "in_domain",
+    "question": "What does 'data portability' mean under Article 20 of GDPR?",
+    "simple_rag_answer": "Under Article 20, data portability means the data subject has the right to receive the personal data concerning him or her—which he or she has provided to a controller—in a structured, commonly used and machine-readable format, and have the right to transmit those data to another controller without hindrance from the controller to which the personal data have been provided. It also includes the right to have the personal data transmitted directly from one controller to another, where technically feasible.",
+    "simple_rag_score": 1,
+    "crag_answer": "Based on Article 20, the right to data portability means the data subject's right to receive the personal data concerning them—which they have provided to a controller—in a structured, commonly used, and machine-readable format, and the right to transmit those data to another controller without hindrance, including directly from one controller to another where technically feasible.",
+    "crag_score": 1,
+    "crag_used_web": false
+  },
+  {
+    "id": 6,
+    "type": "in_domain",
+    "question": "When is a controller or processor required to designate a Data Protection Officer (DPO) under Article 37?",
+    "simple_rag_answer": "Based on the provided context, the controller and the processor shall designate a data protection officer in any case where:\n\n(a) the processing is carried out by a public authority or body, except for courts acting in their judicial capacity;\n(b) the core activities of the controller or the processor consist of processing operations which, by virtue of their nature, their scope and/or their purposes, require regular and systematic monitoring of data subjects on a large scale; or\n(c) the core activities of the controller or the processor consist of processing on a large scale of special categories of data pursuant to Article 9 and personal data relating to criminal convictions and offences referred to in Article 10.\n\nAdditionally, as stated in paragraph 4, where required by Union or Member State law, the controller or processor or associations and other bodies representing categories of controllers or processors shall also designate a data protection officer.",
+    "simple_rag_score": 1,
+    "crag_answer": "Based on the provided context (Article 37, paragraph 1), a controller or processor is required to designate a data protection officer in any case where:\n\n(a) The processing is carried out by a public authority or body, except for courts acting in their judicial capacity;\n(b) The core activities of the controller or the processor consist of processing operations which, by virtue of their nature, their scope and/or their purposes, require regular and systematic monitoring of data subjects on a large scale; or\n(c) The core activities of the controller or the processor consist of processing on a large scale of special categories of data pursuant to Article 9 and personal data relating to criminal convictions and offences referred to in Article 10.",
+    "crag_score": 1,
+    "crag_used_web": false
+  },
+  {
+    "id": 7,
+    "type": "in_domain",
+    "question": "What are the principles relating to processing of personal data listed in Article 5 of GDPR?",
+    "simple_rag_answer": "Based on Article 5, the principles relating to the processing of personal data are:\n\n(a) Lawfulness, fairness and transparency\n(b) Purpose limitation\n(c) Data minimisation\n(d) Accuracy\n(e) Storage limitation\n(f) Integrity and confidentiality",
+    "simple_rag_score": 0,
+    "crag_answer": "Based on the provided context, the principles relating to the processing of personal data are:\n\n(a) Lawfulness, fairness and transparency\n(b) Purpose limitation\n(c) Data minimisation\n(d) Accuracy",
+    "crag_score": 0,
+    "crag_used_web": false
+  },
+  {
+    "id": 8,
+    "type": "in_domain",
+    "question": "What does 'pseudonymisation' mean according to Article 4 of GDPR?",
+    "simple_rag_answer": "'pseudonymisation' means the processing of personal data in such a manner that the personal data can no longer be attributed to a specific data subject without the use of additional information, provided that such additional information is kept separately and is subject to technical and organisational measures to ensure that the personal data are not attributed to an identified or identifiable natural person.",
+    "simple_rag_score": 1,
+    "crag_answer": "Based on the provided context, 'pseudonymisation' means the processing of personal data in such a manner that the personal data can no longer be attributed to a specific data subject without the use of additional information, provided that such additional information is kept separately and is subject to technical and organisational measures to ensure that the personal data are not attributed to an identified or identifiable natural person.",
+    "crag_score": 1,
+    "crag_used_web": false
+  },
+  {
+    "id": 9,
+    "type": "out_of_domain",
+    "question": "What were some of the largest GDPR fines issued in 2025 or 2026?",
+    "simple_rag_answer": "I do not have enough information.",
+    "simple_rag_score": 0,
+    "crag_answer": "Based on the provided context, some of the largest GDPR fines issued in 2025 and 2026 include:\n\n* **Uber:** €825 million (August 2026)\n* **TikTok:** €530 million (May 2025)\n* **Google:** €403 million (September 2026)\n* **Google LLC / Google Ireland:** €325 million (CNIL, September 2025)\n* **SHEIN:** €150 million (CNIL, 2025)\n* **Free Mobile and Free:** €42 million combined (January 2026)\n* **Reddit:** £14.47 million (2026)",
+    "crag_score": 1,
+    "crag_used_web": true
+  },
+  {
+    "id": 10,
+    "type": "out_of_domain",
+    "question": "When did the EU AI Act officially enter into force?",
+    "simple_rag_answer": "The EU AI Act entered into force in August 2024.",
+    "simple_rag_score": 1,
+    "crag_answer": "August 2024",
+    "crag_score": 1,
+    "crag_used_web": false
+  },
+  {
+    "id": 11,
+    "type": "out_of_domain",
+    "question": "What is the EU-U.S. Data Privacy Framework adopted by the European Commission in 2023?",
+    "simple_rag_answer": "I do not have enough information.",
+    "simple_rag_score": 0,
+    "crag_answer": "Based on the provided context, the EU-US data privacy framework is a new legal framework that governs the transfer and protection of personal data between the European Union (EU) and the United States (US). It replaces the defunct EU-US Privacy Shield (invalidated by the Schrems II decision), enables free personal-data flows from the EEA to the US, addresses concerns raised by the European Court of Justice, and introduces binding safeguards limiting US intelligence access to data to what is necessary and proportionate.",
+    "crag_score": 1,
+    "crag_used_web": true
+  },
+  {
+    "id": 12,
+    "type": "out_of_domain",
+    "question": "Did Ireland's DPC fine Meta a record €1.2 billion under GDPR, and why?",
+    "simple_rag_answer": "I do not have enough information.",
+    "simple_rag_score": 0,
+    "crag_answer": "Yes, Ireland's DPC fined Meta a record €1.2 billion because Meta's EU-US data transfers of Facebook users violated Article 46(1) of the GDPR, as US surveillance laws did not provide sufficient protection against access by US intelligence agencies.",
+    "crag_score": 1,
+    "crag_used_web": true
+  },
+  {
+    "id": 13,
+    "type": "out_of_domain",
+    "question": "How does the EU AI Act classify AI systems into risk levels?",
+    "simple_rag_answer": "Based on the provided context, the EU AI Act adopts a risk-based approach that classifies AI systems into the following risk categories:\n\n1. **Prohibited AI practices** (harmful AI practices that create an \"unacceptable risk\").\n2. **High-risk AI systems** (systems that create an adverse impact on people's safety or fundamental rights, falling into two categories: safety components of products/EU health and safety harmonisation legislation, or systems deployed in eight specific areas).\n3. **Limited risk AI systems** (such as chatbots, emotion recognition systems, biometric categorisation systems, and deepfakes).\n4. **Low or minimal risk AI systems** (all other AI systems presenting only low or minimal risk).",
+    "simple_rag_score": 1,
+    "crag_answer": "Based on the provided context, the EU AI Act adopts a risk-based approach that classifies AI systems into the following risk categories:\n\n1. **Prohibited AI practices** (systems creating an unacceptable risk, such as those using harmful manipulative subliminal techniques, exploiting vulnerable groups, used for social scoring by public authorities, or using 'real-time' remote biometric identification in public spaces for law enforcement, with specific exceptions).\n2. **High-risk AI systems** (systems creating an adverse impact on people's safety or fundamental rights, which include safety components of products/EU health and safety harmonisation legislation, and systems deployed in eight specific areas specified in an Annex).\n3. **Limited risk AI systems** (systems presenting limited risk, such as chatbots, emotion recognition systems, biometric categorisation systems, and deepfakes).\n4. **Low or minimal risk AI systems** (all other AI systems presenting only low or minimal risk).",
+    "crag_score": 1,
+    "crag_used_web": false
+  },
+  {
+    "id": 14,
+    "type": "out_of_domain",
+    "question": "What is the current status of the UK's data protection reform after Brexit?",
+    "simple_rag_answer": "I do not have enough information.",
+    "simple_rag_score": 0,
+    "crag_answer": "Based on the provided context, the UK government is not replacing the GDPR (as indicated by the Data (Use and Access) Act 2025 under recent reforms), though further amendments are still possible via the parliamentary scrutiny process.",
+    "crag_score": 1,
+    "crag_used_web": true
+  },
+  {
+    "id": 15,
+    "type": "out_of_domain",
+    "question": "Which country's data protection authority temporarily banned ChatGPT in 2023 over GDPR concerns?",
+    "simple_rag_answer": "I do not have enough information.",
+    "simple_rag_score": 0,
+    "crag_answer": "Italy",
+    "crag_score": 1,
+    "crag_used_web": true
+  }
+]
