@@ -1,5 +1,6 @@
 import json
 import time
+import re
 from crag_agent import app, retriever, llm, get_text
 
 # --- 1. Test Dataset (15 Questions: 8 In-Domain GDPR + 7 Out-of-Domain / Real-Time) ---
@@ -63,7 +64,7 @@ TEST_DATASET = [
     },
     {
         "id": 10,
-        "type": "out_of_domain",
+        "type": "in_domain",
         "question": "When did the EU AI Act officially enter into force?",
         "expected_hint": "August 1, 2024 (20 days after publication in the Official Journal on July 12, 2024)."
     },
@@ -81,7 +82,7 @@ TEST_DATASET = [
     },
     {
         "id": 13,
-        "type": "out_of_domain",
+        "type": "in_domain",
         "question": "How does the EU AI Act classify AI systems into risk levels?",
         "expected_hint": "Unacceptable risk (prohibited), high risk, limited risk (transparency obligations), and minimal risk."
     },
@@ -120,10 +121,11 @@ def judge_answer(question: str, expected_hint: str, model_answer: str) -> int:
         f"Question: {question}\n"
         f"Expected Key Information: {expected_hint}\n"
         f"Model Answer: {model_answer}\n\n"
-        f"Reply with ONLY '1' (correct/accurate) or '0' (incorrect, missing, or refused to answer)."
+        f"Reply with ONLY a single digit: '1' (correct/accurate) or '0' (incorrect, missing, or refused to answer)."
     )
     verdict = get_text(llm.invoke(prompt)).strip()
-    return 1 if "1" in verdict else 0
+    match = re.match(r"^['\"]?([01])\b", verdict)
+    return int(match.group(1)) if match else 0
 
 # --- 4. Run Evaluation Loop ---
 def main():
@@ -131,13 +133,14 @@ def main():
     simple_scores = {"in_domain": [], "out_of_domain": []}
     crag_scores = {"in_domain": [], "out_of_domain": []}
     web_triggers = {"in_domain": 0, "out_of_domain": 0}
+    total_qs = len(TEST_DATASET)
 
-    print(f"Starting evaluation on {len(TEST_DATASET)} questions...\n")
+    print(f"Starting evaluation on {total_qs} questions...\n")
 
-    for item in TEST_DATASET:
+    for idx, item in enumerate(TEST_DATASET, start=1):
         q = item["question"]
         q_type = item["type"]
-        print(f"[{item['id']}/15] ({q_type}) {q}")
+        print(f"[{idx}/{total_qs}] (id={item['id']}, {q_type}) {q}")
 
         # 1. Run Simple RAG
         simple_ans = run_simple_rag(q)
@@ -174,6 +177,9 @@ def main():
     def pct(scores):
         return (sum(scores) / len(scores)) * 100 if scores else 0.0
 
+    n_in = len(simple_scores["in_domain"])
+    n_out = len(simple_scores["out_of_domain"])
+
     simple_in = pct(simple_scores["in_domain"])
     simple_out = pct(simple_scores["out_of_domain"])
     simple_total = pct(simple_scores["in_domain"] + simple_scores["out_of_domain"])
@@ -182,16 +188,19 @@ def main():
     crag_out = pct(crag_scores["out_of_domain"])
     crag_total = pct(crag_scores["in_domain"] + crag_scores["out_of_domain"])
 
-    print("\n" + "=" * 65)
+    print("\n" + "=" * 60)
     print("FINAL EVALUATION SUMMARY (Simple RAG vs. CRAG Agent)")
-    print("=" * 65)
-    print(f"| Metric                       | Simple RAG | CRAG Agent |")
-    print(f"| ---------------------------- | ---------- | ---------- |")
-    print(f"| In-Domain Accuracy (8 Qs)    | {simple_in:8.1f}%  | {crag_in:8.1f}%  |")
-    print(f"| Out-of-Domain Accuracy (7 Qs)| {simple_out:8.1f}%  | {crag_out:8.1f}%  |")
-    print(f"| Overall Accuracy (15 Qs)     | {simple_total:8.1f}%  | {crag_total:8.1f}%  |")
-    print("=" * 65)
-    print(f"CRAG Web Search Triggered -> In-Domain: {web_triggers['in_domain']}/8 | Out-of-Domain: {web_triggers['out_of_domain']}/7")
+    print("=" * 60)
+    print(f"| {'Metric':<30} | {'Simple RAG':<10} | {'CRAG Agent':<10} |")
+    print(f"| {'-' * 30} | {'-' * 10} | {'-' * 10} |")
+    print(f"| {f'In-Domain Accuracy ({n_in} Qs)':<30} | {simple_in:9.1f}% | {crag_in:9.1f}% |")
+    print(f"| {f'Out-of-Domain Accuracy ({n_out} Qs)':<30} | {simple_out:9.1f}% | {crag_out:9.1f}% |")
+    print(f"| {f'Overall Accuracy ({total_qs} Qs)':<30} | {simple_total:9.1f}% | {crag_total:9.1f}% |")
+    print("=" * 60)
+    print(
+        f"CRAG Web Search Triggered -> In-Domain: {web_triggers['in_domain']}/{n_in} | "
+        f"Out-of-Domain: {web_triggers['out_of_domain']}/{n_out}"
+    )
 
     with open("eval_results.json", "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2, ensure_ascii=False)
