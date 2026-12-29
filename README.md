@@ -23,8 +23,6 @@ flowchart TD
 3. **Web Search:** If no chunk passes, searches the web with Tavily (`max_results=2`).
 4. **Answer:** Uses `gemini-3.5-flash-lite` to write the final answer from what is left.
 
-*Note:* This uses 4 LLM calls per question (3 checks + 1 answer) instead of 1 in Simple RAG—slower, but better on questions outside the PDFs. Delete `vectorstore.json` if you change the PDFs, and never upload `.env` to Git.
-
 ## Evaluation Results
 
 I tested Simple RAG vs. CRAG on **15 questions** (10 from the PDFs, 5 outside the PDFs). An LLM graded each answer as `1` (correct) or `0` (wrong).
